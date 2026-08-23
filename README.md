@@ -1,16 +1,74 @@
-# Hrmnc-Deforestation
-Harmonic time series decomposition model in Google Earth Engine using Sentinel-2 imagery and OLS regression to isolate seasonal NDVI cycles and automatically flag canopy disturbances (>2.5 std residual threshold).
-# Real-Time Harmonic Deforestation Monitoring via Google Earth Engine
+# Amazon Rainforest Canopy & Health Analytics Platform
 
-[GEE Interface](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker)
+An interactive Google Earth Engine (GEE) web application designed to monitor forest dynamics, quantify canopy health, and track deforestation across the Amazon Basin using Sentinel 2 satellite imagery.
 
-## Project Overview
-This project applies harmonic time-series decomposition to Sentinel-2 surface reflectance data in Google Earth Engine (GEE) to isolate baseline seasonal vegetation cycles from anthropogenic deforestation anomalies.
+![EE App Preview](https://img.shields.io/badge/Google_Earth_Engine-API-green?style=for-the-badge&logo=google)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
-## Mathematical Formulation
-The temporal behavior of the Normalized Difference Vegetation Index ($NDVI$) is modeled using Ordinary Least Squares (OLS) with $n=2$ harmonic frequencies:
+---
 
-$$y(t) = \beta_0 + \beta_1 t + \sum_{k=1}^{2} \left( \alpha_k \cos\left(\frac{2\pi k t}{T}\right) + \gamma_k \sin\left(\frac{2\pi k t}{T}\right) \right) + \epsilon(t)$$
+## Key Features
 
-* **Baseline Fitting:** Fitted using a 5-year historical baseline (2018–2022).
-* **Anomaly Flagging:** Residuals during the monitoring period ($2023+$) exceeding a threshold of $e(t) < -2.5\sigma$ are flagged as canopy disturbances.
+* **Interactive Point Inspection:** Click anywhere on the map to show data from 2020 to 2024.
+* **Spectral Index Toggle:** UI dropdown allowing users to toggle between **NDVI** (Normalized Difference Vegetation Index) and **EVI** (Enhanced Vegetation Index).
+* **Trend Mapping (OLS Regression):** Spatial visualization of annual slope ($\beta_1$). Highlights canopy degradation (Red) versus recovery/greening (Green) over the period.
+* **Ecosystem Health Index (EHI):** A custom 0.00 to 1.00 metric calculated per pixel to quantify canopy health.
+* **Cloud & Artifact Masking:** Created Sentinel 2 `QA60` cloud/cirrus filter paired with baseline forest masking to eliminate water and atmospheric noise for cleaner image.
+
+---
+
+## Math
+
+### 1. Ordinary Least Squares (OLS) Linear Regression
+
+To model vegetation trends across time, an Ordinary Least Squares (OLS) linear model is fitted independently to each pixel's NDVI time series:
+
+$$\text{NDVI}(t) = \beta_0 + \beta_1 \cdot t + \varepsilon$$
+
+Where:
+* $\text{NDVI}(t)$ is the observed vegetation index at time $t$.
+* $t$ is time measured in fractional years (e.g., years relative to baseline).
+* $\beta_0$ is the intercept parameter (baseline greenness).
+* $\beta_1$ is the slope coefficient representing the **annual rate of NDVI change**.
+  * $\beta_1 > 0$: Indicates multi-year vegetation growth or forest recovery.
+  * $\beta_1 < 0$: Indicates multi-year canopy degradation or deforestation.
+* $\varepsilon$ is the residual error term.
+
+---
+
+### 2. Ecosystem Health Index (EHI)
+
+To evaluate forest vitality beyond temporary weather fluctuations, the platform calculates a composite **Ecosystem Health Index (EHI)**:
+
+$$\text{EHI} = 0.5 \cdot \text{clamp}\left(\frac{\text{NDVI}_{\text{recent}}}{0.85}, 0, 1\right) + 0.5 \cdot \text{clamp}\left(0.5 + 10 \cdot \beta_1, 0, 1\right)$$
+
+#### Health Status Categories
+
+| Score Range | Status Badge | Description |
+| :--- | :--- | :--- |
+| **0.70 – 1.00** | **Thriving Ecosystem** | High canopy density with stable or positive growth trajectory. |
+| **0.45 – 0.69** | **Moderate / Vulnerable** | Reduced canopy cover or mild multi-year degradation trends. |
+| **0.00 – 0.44** | **Severe Degradation** | Canopy loss, severe disturbances, or clear-cut deforestation. |
+
+---
+
+## Tech Stack & Architecture
+
+* **Platform:** Google Earth Engine Code Editor (JavaScript API)
+* **Data Source:** `COPERNICUS/S2_SR_HARMONIZED` (Sentinel-2 Surface Reflectance)
+* **Statistical Methods:** Ordinary Least Squares (OLS) Linear Regression, Temporal Median Compositing
+* **Optimization:** Custom `tileScale` memory chunking and dynamic spatial scaling ($30\text{m}$) for real-time `reduceRegion` evaluations.
+
+---
+
+## Live Demo & Usage
+
+* **Live Web App:** [Click here to launch the interactive Earth Engine App](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker)
+
+### Running Source Code Locally
+
+If you prefer to inspect or modify the source code directly:
+
+1. Open the [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
+2. Copy the contents of `app.js` from this repository.
+3. Paste the code into your script editor and click **Run**.
