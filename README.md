@@ -1,6 +1,6 @@
 # Amazon Rainforest Canopy Ecosystem Health Index
 
-An interactive [Google Earth Engine (GEE) web application](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker) designed to monitor forest dynamics, quantify canopy health, and track deforestation across the Amazon Basin using Sentinel 2 satellite imagery.
+An interactive [Google Earth Engine (GEE) web application](https://natural-night-506114-p9.projects.earthengine.app/view/amazon-ehi-tracker) designed to monitor forest dynamics, quantify canopy health, and track deforestation across the Amazon Basin using Sentinel 2 satellite imagery.
 
 ![EE App Preview](https://img.shields.io/badge/Google_Earth_Engine-API-green?style=for-the-badge&logo=google)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
@@ -63,7 +63,7 @@ $$\text{EHI} = 0.5 \cdot \text{clamp}\left(\frac{\text{NDVI}_{\text{recent}}}{0.
 
 ## Live Demo & Usage
 
-* **Live Web App:** [GEE App](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker)
+* **Live Web App:** [GEE App](https://natural-night-506114-p9.projects.earthengine.app/view/amazon-ehi-tracker)
 
 ### Running Source Code Locally
 
