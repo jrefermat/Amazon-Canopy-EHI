@@ -14,7 +14,3 @@ $$y(t) = \beta_0 + \beta_1 t + \sum_{k=1}^{2} \left( \alpha_k \cos\left(\frac{2\
 
 * **Baseline Fitting:** Fitted using a 5-year historical baseline (2018–2022).
 * **Anomaly Flagging:** Residuals during the monitoring period ($2023+$) exceeding a threshold of $e(t) < -2.5\sigma$ are flagged as canopy disturbances.
-
-## How to Run
-1. Open `harmonic_decomposition.js` in the [GEE Code Editor](https://code.earthengine.google.com).
-2. Click **Run** to generate map layers and inspect the pixel-level time-series chart.
