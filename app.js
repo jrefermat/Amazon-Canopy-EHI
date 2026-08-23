@@ -74,6 +74,12 @@ var inspectorPanel = ui.Panel({
 var scorePanel = ui.Panel();
 var chartPanel = ui.Panel();
 
+// ui panel titles
+inspectorPanel.add(ui.Label({
+  value: 'Amazon Canopy Health Tracker',
+  style: {fontWeight: 'bold', fontSize: '16px', margin: '0px 0px 8px 0px'}
+}));
+
 var indexDropdown = ui.Select({
   items: [
     {label: 'NDVI (Vegetation Index)', value: 'NDVI'},
@@ -87,7 +93,7 @@ var indexDropdown = ui.Select({
   }
 });
 
-inspectorPanel.add(ui.Label('Select Spectral Index for Graph:'));
+inspectorPanel.add(ui.Label('Select Canopy Point for Graph:'));
 inspectorPanel.add(indexDropdown);
 inspectorPanel.add(ui.Label('Click anywhere to inspect health score & graph.'));
 inspectorPanel.add(scorePanel);
