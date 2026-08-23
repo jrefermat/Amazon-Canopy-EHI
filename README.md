@@ -1,4 +1,4 @@
-# Amazon Rainforest Canopy & Health Analytics Platform
+# Amazon Rainforest Canopy Ecosystem Health Index
 
 An interactive [Google Earth Engine (GEE) web application](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker) designed to monitor forest dynamics, quantify canopy health, and track deforestation across the Amazon Basin using Sentinel 2 satellite imagery.
 
