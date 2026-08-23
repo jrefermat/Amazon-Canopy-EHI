@@ -1,6 +1,6 @@
 # Amazon Rainforest Canopy & Health Analytics Platform
 
-An interactive Google Earth Engine (GEE) web application designed to monitor forest dynamics, quantify canopy health, and track deforestation across the Amazon Basin using Sentinel 2 satellite imagery.
+An interactive [Google Earth Engine (GEE) web application](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker) designed to monitor forest dynamics, quantify canopy health, and track deforestation across the Amazon Basin using Sentinel 2 satellite imagery.
 
 ![EE App Preview](https://img.shields.io/badge/Google_Earth_Engine-API-green?style=for-the-badge&logo=google)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
