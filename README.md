@@ -9,10 +9,10 @@ An interactive [Google Earth Engine (GEE) web application](https://natural-night
 
 ## Key Features
 
-* **Interactive Point Inspection:** Click anywhere on the map to show data from 2020 to 2024.
+* **Interactive Point Inspection:** Click anywhere on the highlighted region to show data from 2020 to 2024.
 * **Spectral Index Toggle:** UI dropdown allowing users to toggle between **NDVI** (Normalized Difference Vegetation Index) and **EVI** (Enhanced Vegetation Index).
 * **Trend Mapping (OLS Regression):** Spatial visualization of annual slope ($\beta_1$). Highlights canopy degradation (Red) versus recovery/greening (Green) over the period.
-* **Ecosystem Health Index (EHI):** A custom 0.00 to 1.00 metric calculated per pixel to quantify canopy health.
+* **Ecosystem Health Index (EHI):** A custom 0.00 to 1.00 metric calculated per pixel to quantify canopy health. The highlighted region is based on these scores, on a gradient from Orange (0.00) to Green (1.00).
 * **Cloud & Artifact Masking:** Created Sentinel 2 `QA60` cloud/cirrus filter paired with baseline forest masking to eliminate water and atmospheric noise for cleaner image.
 
 ---
@@ -72,3 +72,9 @@ If you prefer to inspect or modify the source code directly:
 1. Open [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
 2. Copy the contents of `app.js` from this repository.
 3. Paste code into your script editor and hit **Run**.
+
+---
+
+## Here is what the interface should look like once a point inside the region is selected:
+
+<img width="2880" height="1620" alt="image" src="https://github.com/user-attachments/assets/a274f6fd-4ae1-440b-bee0-c8e9bdee5853" />
