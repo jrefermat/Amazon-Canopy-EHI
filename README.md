@@ -47,28 +47,28 @@ $$\text{EHI} = 0.5 \cdot \text{clamp}\left(\frac{\text{NDVI}_{\text{recent}}}{0.
 | Score Range | Status Badge | Description |
 | :--- | :--- | :--- |
 | **0.70 – 1.00** | **Thriving Ecosystem** | High canopy density with stable or positive growth trajectory. |
-| **0.45 – 0.69** | **Moderate / Vulnerable** | Reduced canopy cover or mild multi-year degradation trends. |
-| **0.00 – 0.44** | **Severe Degradation** | Canopy loss, severe disturbances, or clear-cut deforestation. |
+| **0.45 – 0.69** | **Moderate / Vulnerable** | Reduced canopy cover or mild degradation trends. |
+| **0.00 – 0.44** | **Severe Degradation** | Canopy loss, severe disturbances, or deforestation. |
 
 ---
 
 ## Tech Stack & Architecture
 
 * **Platform:** Google Earth Engine Code Editor (JavaScript API)
-* **Data Source:** `COPERNICUS/S2_SR_HARMONIZED` (Sentinel-2 Surface Reflectance)
+* **Data Source:** `COPERNICUS/S2_SR_HARMONIZED` (Sentinel 2 Surface Reflectance)
 * **Statistical Methods:** Ordinary Least Squares (OLS) Linear Regression, Temporal Median Compositing
-* **Optimization:** Custom `tileScale` memory chunking and dynamic spatial scaling ($30\text{m}$) for real-time `reduceRegion` evaluations.
+* **Optimization:** Custom `tileScale` memory chunking and dynamic spatial scaling ($30\text{m}$) for live `reduceRegion` evaluations.
 
 ---
 
 ## Live Demo & Usage
 
-* **Live Web App:** [Click here to launch the interactive Earth Engine App](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker)
+* **Live Web App:** [GEE App](https://natural-night-506114-p9.projects.earthengine.app/view/harmonic-deforestation-tracker)
 
 ### Running Source Code Locally
 
 If you prefer to inspect or modify the source code directly:
 
-1. Open the [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
+1. Open [Google Earth Engine Code Editor](https://code.earthengine.google.com/).
 2. Copy the contents of `app.js` from this repository.
-3. Paste the code into your script editor and click **Run**.
+3. Paste code into your script editor and hit **Run**.
