@@ -7,12 +7,16 @@ Map.setOptions('SATELLITE');
 Map.centerObject(roi, 12);
 
 // data and spectral preparation
+// Per-pixel mask from the Scene Classification Layer (SCL), available for all study years.
+// Removed: 1 saturated, 3 cloud shadow, 8 and 9 cloud, 10 cirrus, 11 snow/ice.
 var maskS2clouds = function(image) {
-  var qa = image.select('QA60');
-  var cloudBitMask = 1 << 10;
-  var cirrusBitMask = 1 << 11;
-  var mask = qa.bitwiseAnd(cloudBitMask).eq(0)
-      .and(qa.bitwiseAnd(cirrusBitMask).eq(0));
+  var scl = image.select('SCL');
+  var mask = scl.neq(1)
+      .and(scl.neq(3))
+      .and(scl.neq(8))
+      .and(scl.neq(9))
+      .and(scl.neq(10))
+      .and(scl.neq(11));
   return image.updateMask(mask);
 };
 
