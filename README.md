@@ -16,7 +16,7 @@ A single image shows how green a forest is, not where it is heading. This app co
 | Collection | `COPERNICUS/S2_SR_HARMONIZED` (Sentinel-2 surface reflectance) |
 | Date range | `2020-01-01` to `2024-12-31` (end date is exclusive) |
 | Scene filter | `CLOUDY_PIXEL_PERCENTAGE < 20` |
-| Cloud mask | `QA60` bits 10 (cloud) and 11 (cirrus) |
+| Cloud mask | `SCL` classes 1, 3, 8, 9, 10, 11 removed |
 | Point statistics / chart resolution | 30 m (`tileScale: 4` for statistics) |
 | Study area | 10 km buffer around lon -62.2159, lat -3.1019 |
 | Forest mask | Mean NDVI > 0.5, applied to the trend map layer |
@@ -45,7 +45,7 @@ $$EHI = 0.5 \cdot clamp\left(\frac{NDVI_{recent}}{0.85}, 0, 1\right) + 0.5 \cdot
 The map layer shows the NDVI slope (red to green, -0.05 to 0.05 per year). EHI is computed only for clicked points.
 
 ## Limitations & Caveats
-- **Cloud masking gap:** Earth Engine lists `QA60` as masked out from 2022-01-25 to 2024-02-28. Because the code builds its mask from that band, observations in this window are likely dropped, affecting both the trend and the 2024 mean. Confirm by checking a point chart for a gap.
+- The `SCL` cloud and shadow classification is imperfect; some haze and cloud edges can remain.
 - The linear fit has no seasonal term and no significance test.
 - EHI weights, the 0.85 NDVI ceiling, the slope multiplier and the class thresholds are chosen heuristics, not field-validated.
 - NDVI can saturate over dense canopy.
