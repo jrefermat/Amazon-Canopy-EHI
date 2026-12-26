@@ -3,7 +3,7 @@
 A Google Earth Engine app that maps 2020–2024 NDVI trends and scores canopy health at any clicked point in an Amazon study area. **[Live app](https://natural-night-506114-p9.projects.earthengine.app/view/amazon-ehi-tracker)**
 
 ## Visual Preview
-![App Preview](assets/preview.gif)
+<!-- Add assets/preview.gif, then uncomment: ![App Preview](assets/preview.gif) -->
 
 <img width="2880" alt="App interface with a point selected" src="https://github.com/user-attachments/assets/a274f6fd-4ae1-440b-bee0-c8e9bdee5853" />
 
